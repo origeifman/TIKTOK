@@ -1,0 +1,34 @@
+# AirControl - Python dependencies
+#
+# Install with:  pip install -r requirements.txt
+#
+# Version ranges are deliberately loose-but-bounded: the upper bounds stop a
+# future breaking release from silently breaking your install.
+
+# --- Needed from Phase 1 -----------------------------------------------------
+# Hand landmark detection (21 points per hand).
+# The floor is 0.10.30 because this project uses MediaPipe's current "Tasks"
+# API. Do not drop below it to chase an old tutorial: the `mp.solutions.hands`
+# API that every tutorial uses was REMOVED by Google, and older versions have
+# heavier system-library requirements. Tested here on 1.0.0.
+mediapipe>=0.10.30,<2
+
+# NOTE ON OPENCV - please read before you "fix" this line.
+# You will see tutorials say `pip install opencv-python`. Do NOT add it here.
+# mediapipe itself depends on opencv-contrib-python, which is the SAME library
+# plus extra modules, and both packages install into the same `cv2` folder.
+# Install both and whichever went in last silently wins - which means your
+# install behaves differently from mine for no visible reason.
+# opencv-contrib-python gives you everything opencv-python does. `import cv2`
+# is identical either way, so none of the code changes.
+opencv-contrib-python>=4.8
+
+numpy>=1.26                # maths on the landmark coordinates
+PyYAML>=6.0                # reads config.yaml
+
+# --- Needed from Phase 2 onward (installed now so you only do this once) -----
+pynput>=1.7.6              # moves the cursor, clicks, scrolls, sends keys
+
+# --- Phase 6 (dictation) is NOT installed here --------------------------------
+# faster-whisper is a large download, so it lives in requirements-dictation.txt
+# and we will only install it when we actually get to Phase 6.

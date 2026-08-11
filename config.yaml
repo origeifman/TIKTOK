@@ -1,0 +1,74 @@
+# =============================================================================
+# AirControl configuration
+# =============================================================================
+# Every number you might want to tune lives in this file. Change a value, save,
+# and restart the app - you never need to edit the Python code to tune things.
+#
+# This file will GROW as we add phases. Right now it only contains the settings
+# Phase 1 actually uses (plus the control-zone preview, explained below).
+# If you delete a line, the app falls back to a sensible built-in default,
+# so you cannot break it by removing something.
+# =============================================================================
+
+camera:
+  # Which webcam to use. 0 is the default/built-in camera. If you have a USB
+  # webcam as well, try 1, then 2. (See "Wrong camera?" in the README.)
+  index: 0
+
+  # Resolution to ask the camera for. The camera may ignore this and give you
+  # the closest size it supports - that is normal.
+  # If your FPS is low, drop this to 640 x 480.
+  width: 1280
+  height: 720
+
+  # Mirror the image left<->right so moving your hand right moves things right.
+  # Keep this true - it also makes MediaPipe's Left/Right hand labels correct.
+  mirror: true
+
+hand_tracking:
+  # How many hands to look for. We need 2 later for the "X" gesture (Phase 4).
+  max_hands: 2
+
+  # How sure MediaPipe must be before it says "that's a hand" (0.0 - 1.0).
+  # Raise it if it detects hands in your background; lower it if your hand is
+  # not being picked up.
+  min_detection_confidence: 0.6
+
+  # How sure it must be that a hand is still present in the frame.
+  min_presence_confidence: 0.5
+
+  # How sure it must be to keep following a hand it already found.
+  # Lower = keeps tracking through blur/fast motion, but drifts more.
+  min_tracking_confidence: 0.5
+
+  # The trained model file. Modern MediaPipe does not bundle it inside the pip
+  # package, so the app downloads it once (~7.8 MB) into models/ and then works
+  # completely offline. A relative path is relative to this project folder.
+  model_path: "models/hand_landmarker.task"
+  auto_download_model: true
+
+debug_window:
+  # Show the webcam window with the skeleton drawn on it.
+  show: true
+  window_name: "AirControl - Debug"
+
+  # Draw the number of each of the 21 landmarks next to it. Handy for learning
+  # which number is which finger. Toggle live with the L key.
+  draw_landmark_ids: false
+
+  # Draw the control-zone rectangle (see below). Toggle live with the Z key.
+  show_active_zone: true
+
+control_zone:
+  # PREVIEW ONLY IN PHASE 1 - nothing moves the cursor yet.
+  #
+  # From Phase 2, this smaller rectangle in the middle of the camera view gets
+  # mapped to your whole screen, so you don't have to reach the edges of the
+  # camera frame to reach the edges of the screen.
+  #
+  # These are fractions of the frame that get cut off each side.
+  # 0.2 means "ignore the outer 20% on the left and right", leaving the middle
+  # 60% as the active area. Bigger number = smaller box = less hand movement
+  # needed to cross the screen (but twitchier).
+  x_margin: 0.2
+  y_margin: 0.2

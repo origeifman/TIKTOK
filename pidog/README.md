@@ -18,19 +18,76 @@ over Wi-Fi with SSH.
 
 ---
 
+## Step 0 - put Raspberry Pi OS on the SD card
+
+Skip this only if the Pi already boots and you can already log into it.
+
+On your PC, install **Raspberry Pi Imager** from https://www.raspberrypi.com/software/
+Put the Pi's SD card in your PC. In Imager pick the Pi model, pick
+**Raspberry Pi OS (64-bit)**, pick the SD card - then **before you press
+Write**, click the gear icon / **Edit Settings** and fill in:
+
+- hostname: `raspberrypi`
+- username and password - **write these down**, you need them every time
+- **tick Enable SSH**
+- your **Wi-Fi name and Wi-Fi password**, and your country
+
+Then Write. Put the card back in the Pi.
+
+Getting the Wi-Fi and SSH boxes wrong here is the number one reason people
+cannot connect later. If you skipped them, flash the card again - there is no
+way to fix it afterwards without a screen.
+
+---
+
 ## Step 1 - get a terminal on the Pi
 
-Easiest way if you don't have a screen for the Pi: on your PC, open PowerShell
-and type this (change `pi` if your username is different):
+You need a black terminal window that belongs to the **Pi**, not to your PC.
+Two ways, pick one.
+
+### Way A - keyboard and screen (easiest)
+
+Plug an HDMI monitor, a USB keyboard and a mouse into the Pi and power it on.
+You get a desktop. Click the black **Terminal** icon in the top bar. Done -
+type the commands from Step 2 there.
+
+### Way B - SSH from your PC over Wi-Fi
+
+The Pi and the PC must be on the **same Wi-Fi network**.
+
+Power on the Pi, wait about a minute, then open **PowerShell** on your PC:
 
 ```
 ssh pi@raspberrypi.local
 ```
 
-It asks for the Pi's password. Nothing appears while you type the password -
-that is normal, just type it and press Enter.
+Replace `pi` with the username you chose in Step 0.
 
-Everything below gets typed **into that window**, not into your PC.
+- First time it asks `Are you sure you want to continue connecting?` - type
+  `yes` and press Enter.
+- Then it asks for the password. **Nothing appears on screen while you type
+  it** - no stars, no dots. That is normal and not a bug. Type it, press Enter.
+
+When the line starts with `pi@raspberrypi:~ $` you are connected to the Pi.
+
+**If it says `Could not resolve hostname`:** your network cannot look up
+`.local` names. Get the Pi's IP address instead - open your router's admin page
+(usually http://192.168.1.1 in a browser), find the device list, look for
+`raspberrypi`, and use that number:
+
+```
+ssh pi@192.168.1.47
+```
+
+(If you have a screen on the Pi, `hostname -I` typed on the Pi prints its IP.)
+
+**If it says `Connection refused`:** SSH was not enabled in Step 0.
+
+**If it just hangs and times out:** the Pi is not on the Wi-Fi - wrong Wi-Fi
+password in Step 0, or the Pi is not powered on.
+
+Everything in Step 2 onward gets typed **into that Pi window**, not into your
+PC.
 
 ---
 
